@@ -1,158 +1,63 @@
-/* Hero only. Mobile layout (320px–639px) keeps the original stacked design.
-   Non-responsive Tailwind utilities retain typography, color and animation. */
-#hero.portfolio-hero {
-  padding-block: 4rem;
+.portfolio-hero {
+  display: grid;
+  align-items: center;
+  min-height: 85svh;
+  padding-block: clamp(2rem, 6vw, 5rem);
 }
-
-.portfolio-hero .portfolio-hero__layout {
-  flex-direction: column;
-  gap: 2.5rem;
+.portfolio-hero__layout {
+  display: grid;
+  grid-template-areas: "portrait" "copy";
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 6vw, 5rem);
 }
-
-.portfolio-hero .portfolio-hero__copy {
-  order: 2;
-  min-width: 0;
+.portfolio-hero__copy { grid-area: copy; text-align: center; }
+.portfolio-hero__heading {
+  font-size: clamp(1.875rem, 1rem + 3.6vw, 3.75rem);
+  line-height: 1.12;
+}
+.portfolio-hero__description {
+  max-width: 36rem;
+  margin: 0 auto 2rem;
+  font-size: clamp(.9375rem, .85rem + .45vw, 1.125rem);
+}
+.portfolio-hero__media { grid-area: portrait; }
+.portfolio-hero__portrait {
+  width: min(100%, clamp(12rem, 32vw, 22rem));
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+.portfolio-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.portfolio-hero__cta {
+  width: 100%;
+  padding: .75rem 1.75rem;
+  border-radius: .375rem;
   text-align: center;
 }
-
-.portfolio-hero .portfolio-hero__heading {
-  overflow-wrap: break-word;
+.portfolio-hero__portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 2rem rgb(34 211 238 / .07);
+  pointer-events: none;
 }
 
-.portfolio-hero .portfolio-hero__actions {
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
+@media (min-width: 36rem) {
+  .portfolio-hero__cta { width: auto; }
 }
-
-.portfolio-hero .portfolio-hero__cta {
-  width: 100%;
-}
-
-.portfolio-hero .portfolio-hero__media {
-  order: 1;
-  min-width: 0;
-  justify-content: center;
-}
-
-.portfolio-hero .portfolio-hero__portrait {
-  max-width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-}
-
-/* Direct equivalents of the existing sm utilities; no larger-layout redesign. */
-@media (min-width: 640px) {
-  #hero.portfolio-hero {
-    padding-block: 5rem;
+@media (min-width: 48rem) {
+  .portfolio-hero__layout {
+    grid-template-areas: "copy portrait";
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
-
-  .portfolio-hero .portfolio-hero__copy,
-  .portfolio-hero .portfolio-hero__media {
-    min-width: auto;
-  }
-
-  .portfolio-hero .portfolio-hero__eyebrow {
-    margin-bottom: 1.25rem;
-  }
-
-  .portfolio-hero .portfolio-hero__heading {
-    font-size: 2.25rem;
-    line-height: 2.5rem;
-    margin-bottom: 1.5rem;
-    overflow-wrap: normal;
-  }
-
-  .portfolio-hero .portfolio-hero__description {
-    font-size: 1rem;
-    line-height: 1.5rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .portfolio-hero .portfolio-hero__actions {
-    flex-direction: row;
-    gap: 1rem;
-  }
-
-  .portfolio-hero .portfolio-hero__cta {
-    width: auto;
-  }
-
-  .portfolio-hero .portfolio-hero__portrait {
-    width: 15rem;
-    height: 15rem;
-    max-width: none;
-    aspect-ratio: auto;
-  }
-}
-
-/* Preserve the existing md, lg and xl layouts exactly. */
-@media (min-width: 768px) {
-  #hero.portfolio-hero {
-    padding-block: 0;
-  }
-
-  .portfolio-hero .portfolio-hero__layout {
-    flex-direction: row;
-    align-items: center;
-    gap: 4rem;
-  }
-
-  .portfolio-hero .portfolio-hero__copy {
-    order: 1;
-    width: 60%;
-    text-align: left;
-  }
-
-  .portfolio-hero .portfolio-hero__heading {
-    font-size: 3rem;
-    line-height: 1;
-  }
-
-  .portfolio-hero .portfolio-hero__description {
-    font-size: 1.125rem;
-    line-height: 1.75rem;
-    margin-inline: 0;
-  }
-
-  .portfolio-hero .portfolio-hero__actions {
-    align-items: flex-start;
-  }
-
-  .portfolio-hero .portfolio-hero__media {
-    order: 2;
-    width: 40%;
-    justify-content: flex-end;
-  }
-
-  .portfolio-hero .portfolio-hero__portrait {
-    width: 18rem;
-    height: 18rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .portfolio-hero .portfolio-hero__layout {
-    gap: 5rem;
-  }
-
-  .portfolio-hero .portfolio-hero__heading {
-    font-size: 3.5rem;
-  }
-
-  .portfolio-hero .portfolio-hero__portrait {
-    width: 20rem;
-    height: 20rem;
-  }
-}
-
-@media (min-width: 1280px) {
-  .portfolio-hero .portfolio-hero__heading {
-    font-size: 3.75rem;
-  }
-
-  .portfolio-hero .portfolio-hero__portrait {
-    width: 22rem;
-    height: 22rem;
-  }
+  .portfolio-hero__copy { text-align: left; }
+  .portfolio-hero__actions { justify-content: flex-start; }
+  .portfolio-hero__portrait { margin-right: 0; }
+  .portfolio-hero__description { margin-left: 0; }
 }
