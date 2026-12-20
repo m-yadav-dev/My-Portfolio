@@ -10,6 +10,7 @@ import { createRoot } from "react-dom/client";
 import "./styles/index.css";
 import "./styles/layout.css";
 import "./styles/projects.css";
+import "./styles/certifications.css";
 import "./styles/controls.css";
 import App from "./app/App.jsx";
 

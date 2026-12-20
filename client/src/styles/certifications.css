@@ -1,0 +1,55 @@
+.credential-list {
+  --divider: 1px solid rgb(255 255 255 / 12%);
+  border-top: var(--divider);
+  font-size: 0.875rem;
+}
+
+.credential-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "details details"
+    "date    link";
+  align-items: center;
+  gap: 0.5rem var(--gap);
+  padding-block: var(--gap);
+  border-bottom: var(--divider);
+}
+
+.credential-details {
+  grid-area: details;
+}
+
+.credential-title {
+  margin-bottom: 0.25rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.4;
+}
+
+.credential-date {
+  grid-area: date;
+  font-variant-numeric: tabular-nums;
+}
+
+.credential-link {
+  grid-area: link;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: var(--target);
+  color: hsl(var(--primary));
+  font-weight: 500;
+}
+
+.credential-link:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 48rem) {
+  .credential-item {
+    grid-template-columns: minmax(0, 1fr) 6rem 9rem;
+    grid-template-areas: "details date link";
+  }
+}
