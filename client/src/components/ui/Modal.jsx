@@ -42,7 +42,7 @@ export default function Modal({
         {/* Full-screen scrollable container */}
         <div className="fixed inset-0 overflow-y-auto">
           {/* Centering container */}
-          <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-6">
+          <div className="flex min-h-full items-center justify-center modal-spacing text-center">
             <TransitionChild
               as={Fragment}
               enter="ease-out duration-300"

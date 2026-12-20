@@ -1,0 +1,2 @@
+.modal-spacing { padding: min(var(--gutter), 1.5rem); }
+.modal-spacing button, .gallery-tabs button { min-height: var(--target); min-width: var(--target); }

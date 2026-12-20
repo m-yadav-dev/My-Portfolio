@@ -1,0 +1,72 @@
+:root {
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --gap: clamp(1rem, 2.5vw, 1.5rem);
+  --section-space: clamp(3.5rem, 8vw, 6rem);
+  --target: 2.75rem;
+}
+
+.page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  min-height: 100svh;
+}
+
+.container-shell {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.page-main { padding-top: 5rem; }
+.page-section { padding-block: var(--section-space); }
+.section-intro { margin-bottom: clamp(2rem, 5vw, 4rem); }
+.section-label {
+  @apply font-mono text-cyan-400 uppercase;
+  font-size: .75rem;
+  letter-spacing: .2em;
+}
+.section-title {
+  color: white;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.section-summary {
+  max-width: 32rem;
+  margin-top: .75rem;
+  font-size: clamp(.9375rem, .875rem + .25vw, 1rem);
+}
+
+.paired-grid, .contact-grid, .field-grid, .chat-prompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column, 21rem)), 1fr));
+  gap: var(--gap);
+}
+.card-grid {
+  display: grid;
+  gap: var(--gap);
+  /* Keep a lone secondary project aligned with the other card columns. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+.card-padding { padding: var(--gap); }
+
+.footer-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 2.5rem 5rem;
+}
+.footer-row a, header a, .portfolio-header__toggle, .chat-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target);
+  min-height: var(--target);
+}
+@media (min-width: 48rem) {
+  .footer-row { flex-direction: row; padding-bottom: 2.5rem; padding-right: 5.5rem; }
+}
