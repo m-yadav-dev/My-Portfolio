@@ -31,12 +31,12 @@ function FeaturedCard({ project }) {
   return (
     <Link
       to={`/projects/${project.id}`}
-      className="group block glass-surface rounded-xl border border-slate-800 overflow-hidden transition-colors duration-300 hover:border-cyan-400/20"
+      className="group glass-surface project-card"
       aria-label={`View case study: ${project.title}`}
     >
-      <div className="flex flex-col lg:flex-row">
+      <div className="featured-project">
         {/* Image — 60% on desktop */}
-        <div className="lg:w-[60%] overflow-hidden bg-[#0a0a0e]">
+        <div className="project-preview">
           {thumb ? (
             <img
               src={thumb}
@@ -52,14 +52,14 @@ function FeaturedCard({ project }) {
         </div>
 
         {/* Text — 40% on desktop */}
-        <div className="lg:w-[40%] p-6 sm:p-8 flex flex-col justify-center">
+        <div className="project-copy featured-copy">
           <p className="font-mono text-cyan-400 text-[11px] uppercase tracking-[0.15em] mb-3">
             {project.category} — Featured
           </p>
-          <h3 className="text-white text-xl sm:text-2xl font-bold tracking-tight mb-3">
+          <h3 className="text-white featured-title font-bold tracking-tight mb-3">
             {project.title}
           </h3>
-          <p className="text-slate-400 text-sm leading-relaxed mb-5 line-clamp-3">
+          <p className="text-slate-400 text-sm leading-relaxed mb-5">
             {project.summary}
           </p>
 
@@ -76,7 +76,7 @@ function FeaturedCard({ project }) {
           </div>
 
           {/* CTA */}
-          <span className="inline-flex items-center gap-2 text-cyan-400 text-sm font-medium group-hover:gap-3 transition-all duration-200">
+          <span className="project-action">
             View Case Study <ArrowRight size={15} />
           </span>
         </div>
@@ -92,11 +92,11 @@ function SecondaryCard({ project }) {
   return (
     <Link
       to={`/projects/${project.id}`}
-      className="group block glass-surface rounded-xl border border-slate-800 overflow-hidden transition-colors duration-300 hover:border-cyan-400/20"
+      className="group glass-surface project-card"
       aria-label={`View case study: ${project.title}`}
     >
       {/* Image */}
-      <div className="overflow-hidden bg-[#0a0a0e]">
+      <div className="project-preview">
         {thumb ? (
           <img
             src={thumb}
@@ -112,14 +112,14 @@ function SecondaryCard({ project }) {
       </div>
 
       {/* Text */}
-      <div className="p-5 sm:p-6">
+      <div className="project-copy card-padding">
         <p className="font-mono text-cyan-400 text-[10px] uppercase tracking-[0.15em] mb-2">
           {project.category}
         </p>
         <h3 className="text-white text-lg font-bold tracking-tight mb-2">
           {project.title}
         </h3>
-        <p className="text-slate-400 text-sm leading-relaxed mb-4 line-clamp-2">
+        <p className="text-slate-400 text-sm leading-relaxed mb-4">
           {project.summary}
         </p>
 
@@ -136,7 +136,7 @@ function SecondaryCard({ project }) {
         </div>
 
         {/* CTA */}
-        <span className="inline-flex items-center gap-2 text-cyan-400 text-sm font-medium group-hover:gap-3 transition-all duration-200">
+        <span className="project-action">
           View Case Study <ArrowRight size={14} />
         </span>
       </div>
@@ -154,33 +154,33 @@ export default function ProjectsSection() {
     <section
       id="case-studies"
       tabIndex="-1"
-      className="py-20 sm:py-24 scroll-mt-16 focus:outline-none"
+      className="page-section"
       aria-labelledby="projects-heading"
     >
       {/* Section header */}
-      <div className="mb-12 sm:mb-16">
-        <p className="font-mono text-cyan-400 text-xs uppercase tracking-[0.2em] mb-3">
+      <div className="section-intro">
+        <p className="section-label mb-3">
           Portfolio
         </p>
         <h2
           id="projects-heading"
-          className="text-white text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight"
+          className="section-title"
         >
           Selected Work
         </h2>
-        <p className="text-slate-400 text-sm sm:text-base mt-3 max-w-lg leading-relaxed">
+        <p className="section-summary">
           Production projects demonstrating full-stack architecture and AI integration.
         </p>
       </div>
 
       {/* Featured project */}
-      <div className="mb-5 sm:mb-6 animate-fade-in-up">
+      <div className="featured-wrap animate-fade-in-up">
         <FeaturedCard project={featured} />
       </div>
 
-      {/* Secondary projects — 2-col grid on md+ */}
+      {/* Secondary projects — intrinsic grid */}
       {secondary.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="card-grid">
           {secondary.map((project, i) => (
             <div
               key={project.id}

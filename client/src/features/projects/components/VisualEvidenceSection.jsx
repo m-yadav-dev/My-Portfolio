@@ -16,7 +16,7 @@
 export default function VisualEvidenceSection({ architectureDiagram, demoGif }) {
   return (
     <div
-      className="grid grid-cols-1 lg:grid-cols-2 gap-6 my-10"
+      className="paired-grid my-10"
       aria-label="Visual project evidence"
     >
       {/* Architecture Diagram — 4:3 */}

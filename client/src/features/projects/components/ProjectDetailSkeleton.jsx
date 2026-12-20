@@ -9,7 +9,7 @@
 export default function ProjectDetailSkeleton() {
   return (
     <div
-      className="max-w-4xl mx-auto px-6 py-12 animate-fade-in"
+      className="max-w-4xl mx-auto animate-fade-in"
       role="status"
       aria-label="Loading project details"
       aria-busy="true"
@@ -30,7 +30,7 @@ export default function ProjectDetailSkeleton() {
       </div>
 
       {/* Visual evidence — 2-col grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+      <div className="paired-grid mb-12">
         <div>
           <div className="skeleton h-3 w-32 mb-3 rounded" />
           <div className="skeleton w-full rounded-lg" style={{ aspectRatio: "4/3" }} />

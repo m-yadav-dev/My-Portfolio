@@ -114,15 +114,12 @@ export default function ProjectSlider({ projects, activeCategory }) {
           will-change-[transform] → tells the browser to promote this element
           to its own compositor layer so swipe animations never hit the main thread.
         */}
-        <div className="flex gap-4 sm:gap-5 items-stretch will-change-[transform]">
+        <div className="slider-track">
           {projects.map((project) => (
             <div
               key={project.id}
               // transform-gpu → forces translate3d(0,0,0) GPU acceleration per slide
-              className={cn(
-                "shrink-0 min-w-0 transform-gpu",
-                "w-[85%] sm:w-[60%] md:w-[48%] lg:w-[31.5%] xl:w-[31.5%]"
-              )}
+              className="slider-item shrink-0 min-w-0 transform-gpu"
               role="group"
               aria-roledescription="slide"
               aria-label={`Slide: ${project.title}`}

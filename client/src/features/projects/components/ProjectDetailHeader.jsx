@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Terminal, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+
 
 const ProjectDetailHeader = ({ projectName, backUrl = "/#projects" }) => {
   return (
@@ -8,7 +8,7 @@ const ProjectDetailHeader = ({ projectName, backUrl = "/#projects" }) => {
       className="fixed top-0 inset-x-0 z-50 glass-surface border-b border-border/50 h-16 transition-all duration-300 bg-background/80 backdrop-blur-md"
       role="banner"
     >
-      <div className="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
+      <div className="container-shell h-full flex items-center justify-between">
         <nav aria-label="Breadcrumb" className="flex-1 min-w-0">
           <ol className="flex items-center space-x-2 text-sm">
             <li>
@@ -25,7 +25,7 @@ const ProjectDetailHeader = ({ projectName, backUrl = "/#projects" }) => {
             <li>
               <ChevronRight size={14} className="text-muted-foreground/60 flex-shrink-0" aria-hidden="true" />
             </li>
-            <li className="hidden sm:block">
+            <li className="breadcrumb-parent">
               <Link
                 to={backUrl}
                 className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
@@ -33,11 +33,11 @@ const ProjectDetailHeader = ({ projectName, backUrl = "/#projects" }) => {
                 Projects
               </Link>
             </li>
-            <li className="hidden sm:block">
+            <li className="breadcrumb-parent">
               <ChevronRight size={14} className="text-muted-foreground/60 flex-shrink-0" aria-hidden="true" />
             </li>
             <li className="min-w-0 flex-1">
-              <span className="text-foreground/80 font-medium truncate block max-w-[120px] md:max-w-xs lg:max-w-md" aria-current="page">
+              <span className="text-foreground/80 font-medium truncate block" aria-current="page">
                 {projectName}
               </span>
             </li>
