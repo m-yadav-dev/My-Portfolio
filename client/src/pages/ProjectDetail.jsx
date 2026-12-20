@@ -92,7 +92,7 @@ export default function ProjectDetail() {
   return (
     <>
       <ProjectDetailHeader projectName={title} backUrl="/#projects" />
-      <article className="max-w-4xl mx-auto px-6 py-12 pb-28 pt-24" aria-label={title}>
+      <article className="max-w-4xl mx-auto pb-28" aria-label={title}>
       {/* ── Diagram Showcase ─────────────────────────────── */}
       <motion.div variants={fadeUp}>
         <DiagramShowcase media={mediaAssets} />
@@ -106,7 +106,7 @@ export default function ProjectDetail() {
           </span>
           <h1
             id="project-title"
-            className="text-3xl md:text-4xl font-bold mb-4 leading-tight"
+            className="section-title mb-4"
           >
             {title}
           </h1>

@@ -1,0 +1,50 @@
+.featured-wrap { margin-bottom: var(--gap); }
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: .75rem;
+  transition: border-color .3s;
+}
+.project-card:hover { border-color: rgb(34 211 238 / .3); }
+.project-preview { overflow: hidden; background: #0a0a0e; }
+.project-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.project-action {
+  @apply text-cyan-400 text-sm font-medium;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  transition: gap .2s;
+}
+.project-copy > .project-action { margin-top: auto; }
+.project-card:hover .project-action { gap: .75rem; }
+.featured-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.featured-copy {
+  align-self: center;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.featured-title { font-size: clamp(1.25rem, 1rem + .7vw, 1.5rem); }
+
+/* Embla measures each slide and the gap on its horizontal track. */
+.slider-track { display: flex; gap: 1rem; will-change: transform; }
+.slider-item { width: 85%; }
+
+@media (min-width: 36rem) {
+  .slider-item { width: 60%; }
+}
+@media (min-width: 48rem) {
+  .slider-item { width: calc((100% - 1rem) / 2); }
+}
+@media (min-width: 62rem) {
+  .featured-project { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .slider-item { width: calc((100% - 2rem) / 3); }
+}

@@ -49,7 +49,7 @@ export default function TabbedGallery({ media }) {
       <div
         role="tablist"
         aria-label="Visual evidence tabs"
-        className="flex items-center gap-1 pt-1"
+        className="gallery-tabs flex flex-wrap items-center gap-1 pt-1"
       >
         {media.map(({ title }, i) => {
           const isActive = i === activeIndex;
