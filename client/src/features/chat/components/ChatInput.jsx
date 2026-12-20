@@ -28,15 +28,17 @@ const ChatInput = ({ onSend, isLoading }) => {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder="Type your message..."
+          aria-label="Chat message"
           disabled={isLoading}
           rows={1}
-          className="w-full max-h-32 bg-transparent text-sm text-white placeholder:text-slate-500 resize-none py-3 pl-4 pr-12 focus:outline-none disabled:opacity-50 scrollbar-thin"
+          className="w-full max-h-32 bg-transparent text-base text-white placeholder:text-slate-500 resize-none py-3 pl-4 pr-12 focus:outline-none disabled:opacity-50 scrollbar-thin"
           style={{ minHeight: "44px" }}
         />
         <button
           type="submit"
+          aria-label="Send message"
           disabled={!input.trim() || isLoading}
-          className="absolute right-2 bottom-2 p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-colors"
+          className="absolute right-1 bottom-0 p-1.5 rounded-lg text-slate-400 hover:text-cyan-400 hover:bg-slate-800 disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-400 transition-colors"
         >
           <Send size={18} />
         </button>

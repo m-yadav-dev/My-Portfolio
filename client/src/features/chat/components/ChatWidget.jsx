@@ -4,12 +4,12 @@
  *
  * SPEC RULES:
  *   - Modular structure: ChatWidget (container), ChatHeader, ChatArea, ChatInput
- *   - Card: w-[400px] h-[550px] on desktop, w-[95%] h-[80vh] on mobile. bg-[#0F0F11].
+ *   - The panel fits the available viewport above the launcher.
  *   - Header: Green pulsing dot (Online), Refresh icon for new chat.
  *   - Empty state: Grid of suggested prompts with emojis.
  */
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles } from "lucide-react";
 import useChatStore from "@/store/chatStore";
@@ -35,7 +35,7 @@ const ChatWidget = () => {
     };
 
     return (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end pointer-events-none">
+        <div className="chat-widget z-50 flex flex-col items-end pointer-events-none">
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
@@ -45,9 +45,7 @@ const ChatWidget = () => {
                         transition={{ duration: 0.2, ease: "easeOut" }}
                         className={cn(
                             "pointer-events-auto origin-bottom-right flex flex-col",
-                            "absolute bottom-16 right-0 sm:bottom-20",
-                            "w-[92vw] sm:w-[400px] right-[-8px] sm:right-0",
-                            "h-[75vh] sm:h-[550px]",
+                            "chat-panel",
                             "bg-[#0F0F11]/95 backdrop-blur-xl",
                             "border border-slate-800 rounded-2xl overflow-hidden",
                             "shadow-[0_0_40px_rgba(34,211,238,0.1)] drop-shadow-2xl"
