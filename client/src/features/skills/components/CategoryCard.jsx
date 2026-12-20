@@ -8,7 +8,7 @@ const CategoryCard = ({ categoryKey, skills, index }) => {
 
     return (
         <article
-            className="glass-surface rounded-xl p-6 animate-fade-in-up"
+            className="glass-surface rounded-xl card-padding animate-fade-in-up"
             style={{ animationDelay: `${index * 100}ms` }}
             aria-label={`${label} skills`}
         >
