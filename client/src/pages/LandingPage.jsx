@@ -6,6 +6,7 @@
 import { HeroSection } from "@/features/home";
 import SkillsSection from "@/features/skills/components/SkillsSection";
 import { ProjectsSection } from "@/features/projects";
+import CertificationsSection from "@/features/certifications/components/CertificationsSection";
 import ContactSection from "@/features/contact/components/ContactSection";
 
 export default function LandingPage() {
@@ -14,6 +15,7 @@ export default function LandingPage() {
       <HeroSection />
       <SkillsSection />
       <ProjectsSection />
+      <CertificationsSection />
       <ContactSection />
     </>
   );
