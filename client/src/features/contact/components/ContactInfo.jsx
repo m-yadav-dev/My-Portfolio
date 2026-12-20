@@ -35,17 +35,17 @@ export default function ContactInfo() {
     >
       {/* Heading */}
       <div>
-        <p className="font-mono text-cyan-400 text-xs uppercase tracking-[0.2em] mb-3">
+        <p className="section-label mb-3">
           Get in Touch
         </p>
         <h2
           id="contact-heading"
-          className="text-white text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight"
+          className="section-title"
         >
           Let&rsquo;s Build Something{" "}
           <span className="text-cyan-400">Together</span>
         </h2>
-        <p className="text-slate-400 text-sm sm:text-base leading-relaxed mt-4 max-w-md">
+        <p className="section-summary">
           Have a project idea, a collaboration opportunity, or just want to say hello?
           Fill out the form and I&rsquo;ll get back to you shortly.
         </p>

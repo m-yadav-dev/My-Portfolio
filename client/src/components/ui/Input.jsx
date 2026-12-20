@@ -30,12 +30,12 @@ export default function Input({
   const errorId = `${id}-error`;
 
   return (
-    <div className={cn("flex flex-col gap-1.5", className)}>
+    <div className={cn("form-field", className)}>
       {/* Label */}
       <label
         htmlFor={id}
         className={cn(
-          "text-sm font-medium text-slate-300 tracking-wide",
+          "field-label",
           srOnlyLabel && "sr-only",
         )}
       >
@@ -47,24 +47,13 @@ export default function Input({
         id={id}
         aria-invalid={!!error}
         aria-describedby={error ? errorId : undefined}
-        className={cn(
-          // Base
-          "w-full rounded-lg px-4 py-3 text-sm text-white placeholder:text-slate-500",
-          // Glassmorphism
-          "bg-white/[0.04] backdrop-blur-md",
-          "border border-white/[0.08]",
-          // Focus
-          "outline-none transition-all duration-200",
-          "focus:ring-2 focus:ring-cyan-400/60 focus:border-cyan-400/40",
-          // Error state
-          error && "border-red-500/60 focus:ring-red-500/40 focus:border-red-500/40",
-        )}
+        className="form-control"
         {...rest}
       />
 
       {/* Inline error */}
       {error && (
-        <p id={errorId} role="alert" className="text-xs text-red-400 mt-0.5 animate-fade-in">
+        <p id={errorId} role="alert" className="field-error animate-fade-in">
           {error}
         </p>
       )}

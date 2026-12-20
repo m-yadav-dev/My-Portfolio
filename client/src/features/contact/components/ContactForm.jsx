@@ -104,7 +104,7 @@ export default function ContactForm() {
       className="w-full space-y-6"
     >
       {/* ── Name + Email (2-col on md+) ──────────────────────────────── */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="field-grid">
         <motion.div variants={itemVariants}>
           <Input
             id="contact-name"
@@ -175,7 +175,7 @@ export default function ContactForm() {
           type="submit"
           disabled={isSubmitting}
           className="
-            group relative w-full sm:w-auto
+            group relative contact-submit
             px-8 py-3 rounded-lg
             bg-cyan-400 text-[#0B0C10] text-sm font-semibold
             hover:bg-cyan-300

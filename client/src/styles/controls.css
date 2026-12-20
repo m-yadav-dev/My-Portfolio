@@ -1,2 +1,26 @@
+.contact-glow {
+  width: min(100%, 37.5rem);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(34 211 238 / .5), transparent 70%);
+}
+.contact-panel { padding: clamp(1rem, 4vw, 3.5rem); }
+.contact-grid { --column: 24rem; gap: clamp(2rem, 5vw, 4rem); }
+.field-grid { --column: 12rem; gap: 1.25rem; }
+.form-field { display: flex; flex-direction: column; gap: .375rem; min-width: 0; }
+.field-label { @apply text-sm font-medium text-slate-300 tracking-wide; }
+.field-error { @apply text-xs text-red-400 mt-0.5; }
+.form-control {
+  @apply w-full rounded-lg px-4 py-3 text-white placeholder:text-slate-400
+    bg-white/[0.04] backdrop-blur-md border border-white/[0.16] transition-colors;
+  font-size: 1rem;
+}
+textarea.form-control { resize: vertical; min-height: 8.75rem; }
+.form-control:focus { border-color: hsl(var(--ring)); }
+.form-control[aria-invalid="true"] { border-color: #f87171; }
+.contact-submit { width: 100%; }
 .modal-spacing { padding: min(var(--gutter), 1.5rem); }
 .modal-spacing button, .gallery-tabs button { min-height: var(--target); min-width: var(--target); }
+
+@media (min-width: 36rem) {
+  .contact-submit { width: auto; }
+}
