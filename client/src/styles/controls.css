@@ -21,6 +21,23 @@ textarea.form-control { resize: vertical; min-height: 8.75rem; }
 .modal-spacing { padding: min(var(--gutter), 1.5rem); }
 .modal-spacing button, .gallery-tabs button { min-height: var(--target); min-width: var(--target); }
 
+.chat-widget {
+  --inset: clamp(1rem, 3vw, 1.5rem);
+  position: fixed;
+  width: min(25rem, 100% - 2 * var(--inset));
+  right: var(--inset);
+  bottom: max(var(--inset), env(safe-area-inset-bottom));
+}
+.chat-panel {
+  position: absolute;
+  right: 0;
+  bottom: 4rem;
+  width: 100%;
+  height: min(34.375rem, 100dvh - 4rem - 2 * var(--inset) - env(safe-area-inset-bottom));
+}
+.chat-prompts { --column: 9rem; gap: .5rem; margin-top: .5rem; }
+.chat-panel .chat-prompts button { justify-content: flex-start; }
+
 @media (min-width: 36rem) {
   .contact-submit { width: auto; }
 }
