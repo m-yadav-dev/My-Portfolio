@@ -12,7 +12,7 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Terminal, Mail } from "lucide-react";
+import { Menu, X, Terminal } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import HeaderListItems from "./HeaderListItems";
@@ -62,7 +62,7 @@ export default function Header() {
       role="banner"
     >
       <nav
-        className="portfolio-header__nav max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"
+        className="portfolio-header__nav container-shell h-16 flex items-center justify-between"
         aria-label="Main navigation"
       >
         {/* Brand */}
@@ -76,14 +76,14 @@ export default function Header() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="portfolio-header__desktop hidden items-center gap-8" role="list">
+        <ul className="portfolio-header__desktop items-center gap-8" role="list">
           {NAV_LINKS.map(({ id, label, href }) => (
             <HeaderListItems key={id} label={label} href={href} scrollTo={handleNavClick} />
           ))}
         </ul>
 
         {/* Desktop CTAs */}
-        <div className="portfolio-header__desktop hidden items-center gap-3">
+        <div className="portfolio-header__desktop items-center gap-3">
           <a id="nav-github" href="https://github.com/m-yadav-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-muted-foreground hover:text-foreground transition-colors duration-200">
             <GithubIcon size={17} />
           </a>
@@ -111,7 +111,7 @@ export default function Header() {
 
       {/* Mobile dropdown */}
       {mobileOpen && (
-        <div id="mobile-menu" className="portfolio-header__mobile-menu glass-surface border-b border-border px-6 pb-5" role="navigation" aria-label="Mobile navigation">
+        <div id="mobile-menu" className="portfolio-header__mobile-menu glass-surface border-b border-border pb-5" role="navigation" aria-label="Mobile navigation">
           <ul className="flex flex-col gap-4 pt-3" role="list">
             {NAV_LINKS.map(({ label, href }) => (
               <li key={href}>

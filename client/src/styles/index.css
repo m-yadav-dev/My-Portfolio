@@ -35,7 +35,7 @@
     --secondary-foreground: 0 0% 80%;
 
     --muted: 0 0% 11%;
-    --muted-foreground: 0 0% 50%;
+    --muted-foreground: 0 0% 62%;
 
     --accent: 185 80% 55%;
     --accent-foreground: 0 0% 4%;
@@ -55,7 +55,10 @@
   /* -------------------------------------------------------------------------- */
   * {
     @apply border-border;
-    box-sizing: border-box;
+  }
+
+  :where(a, button, input, textarea, [tabindex]) {
+    scroll-margin-block: 5rem;
   }
 
   html {
@@ -65,14 +68,11 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans;
-    /* Spec: "deep obsidian" — force even if Tailwind purges */
     background-color: #0B0C10;
     color: #94A3B8;
     font-family: "Inter", system-ui, sans-serif;
     line-height: 1.6;
-    /* Prevent horizontal scroll */
-    overflow-x: hidden;
+    overflow-wrap: anywhere;
     /* Antialiasing for sharp text on dark backgrounds */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -97,7 +97,8 @@
 
   /* Focus ring — accessibility */
   :focus-visible {
-    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 }
 

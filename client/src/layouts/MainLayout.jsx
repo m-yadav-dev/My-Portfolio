@@ -15,9 +15,9 @@ export default function MainLayout() {
   const isProjectRoute = location.pathname.startsWith('/projects/');
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#0B0C10] text-[#94A3B8]">
+    <div className="page-layout">
       {!isProjectRoute && <Header />}
-      <main id="main-content" className="flex-1 w-full max-w-6xl mx-auto px-6 md:px-12 pt-24" role="main">
+      <main id="main-content" className="container-shell page-main" role="main">
         <Outlet />
       </main>
       <Footer />

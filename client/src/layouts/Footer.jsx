@@ -12,7 +12,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border bg-obsidian" role="contentinfo" id="footer">
-      <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div className="container-shell footer-row">
 
         {/* Brand mark */}
         <div className="flex items-center gap-2">
